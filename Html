@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Votação de Natal</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      margin: auto;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    button {
+      background: #ffffff;
+      color: #d40000;
+      border: none;
+      padding: 10px 15px;
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #ffecec;
+    }
+
+    .result {
+      font-size: 18px;
+      margin-top: 5px;
+    }
+
+    .reset {
+      margin-top: 20px;
+      background: #800000;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Votação: O que fazer no Natal?</h1>
+    <p>Escolha uma das atividades abaixo:</p>
+
+    <div>
+      <button onclick="vote('ceia')">🍗 Fazer a Ceia de Natal</button>
+      <p class="result" id="ceia">0 votos</p>
+
+      <button onclick="vote('familia')">🎄 Visitar a Família</button>
+      <p class="result" id="familia">0 votos</p>
+
+      <button onclick="vote('filmes')">🎥 Assistir Filmes de Natal</button>
+      <p class="result" id="filmes">0 votos</p>
+
+      <button onclick="vote('presentes')">🎁 Comprar Presentes</button>
+      <p class="result" id="presentes">0 votos</p>
+
+      <button onclick="vote('viajar')">✈️ Viajar no Natal</button>
+      <p class="result" id="viajar">0 votos</p>
+    </div>
+
+    <button class="reset" onclick="resetVotes()">Resetar votação</button>
+  </div>
+
+  <script>
+    let votes = {
+      ceia: 0,
+      familia: 0,
+      filmes: 0,
+      presentes: 0,
+      viajar: 0
+    };
+
+    function vote(option) {
+      votes[option]++;
+      updateResults();
+    }
+
+    function updateResults() {
+      for (let key in votes) {
+        document.getElementById(key).innerText = votes[key] + " votos";
+      }
+    }
+
+    function resetVotes() {
+      for (let key in votes) {
+        votes[key] = 0;
+      }
+      updateResults();
+    }
+  </script>
+
+</body>
+</html>
+
